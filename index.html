@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=light1">
+  <link rel="stylesheet" href="style.css?v=light2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b4532f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'>V</text></svg>">
 </head>
 <body>
@@ -21,6 +21,7 @@
     <div class="container topbar__row">
       <a href="#top" class="wordmark">Vishnu Skandha</a>
       <nav class="topbar__links" aria-label="Main">
+        <a href="#ai">AI plan finder</a>
         <a href="#pricing">Prices</a>
         <a href="#process">How it works</a>
         <a href="#services">What I build</a>
@@ -40,7 +41,7 @@
         <p class="lead">I build simple, fast websites for shops, clinics, cafés and small businesses. Tell me what you need in 5 minutes, and I’ll do the rest.</p>
         <div class="hero__actions">
           <a href="#start" class="btn btn--big">Start your project</a>
-          <a href="#pricing" class="btn btn--big btn--outline">See prices</a>
+          <a href="#ai" class="btn btn--big btn--outline">Find my plan with AI</a>
         </div>
         <ul class="facts" aria-label="At a glance">
           <li><b>₹5k to ₹10k</b><span>Clear, fixed prices</span></li>
@@ -50,7 +51,49 @@
       </div>
     </section>
 
-    <!-- 2. Prices -->
+    <!-- 2. AI plan finder -->
+    <section id="ai" class="aisec">
+      <div class="container">
+        <form class="ai" id="helper" data-endpoint="https://helper.vishnuskandha.qzz.io/suggest" novalidate>
+          <div class="ai__head">
+            <p class="ai__tag">AI plan finder</p>
+            <h2>Not sure what you need? Describe your business.</h2>
+            <p>The AI suggests the right plan, pages and features in a few seconds, using my real prices.</p>
+          </div>
+          <label for="helper-input" class="visually-hidden">Describe your business</label>
+          <div class="ai__row">
+            <textarea id="helper-input" name="description" rows="2" maxlength="600" required placeholder="e.g. I run a bakery in Chennai and take cake orders on WhatsApp"></textarea>
+            <button class="btn btn--big" type="submit">Find my plan</button>
+          </div>
+          <div class="ai__examples" role="group" aria-label="Try an example">
+            <span>Try:</span>
+            <button type="button" class="chip" data-example="I run a bakery in Chennai and take cake orders on WhatsApp">Bakery</button>
+            <button type="button" class="chip" data-example="Dental clinic in Coimbatore, patients should book appointments online">Clinic</button>
+            <button type="button" class="chip" data-example="I sell handmade sarees and want customers across India to buy and pay online">Online shop</button>
+            <button type="button" class="chip" data-example="I am a wedding photographer and want to show my work and get enquiries">Photographer</button>
+          </div>
+          <p class="ai__status" id="helper-status" aria-live="polite"></p>
+          <div class="ai__result" id="helper-result" hidden tabindex="-1">
+            <div class="ai__plan">
+              <p class="ai__label">Suggested plan</p>
+              <p class="ai__name" id="hr-plan"></p>
+              <p class="ai__price" id="hr-price"></p>
+            </div>
+            <div class="ai__detail">
+              <p class="ai__why" id="hr-why"></p>
+              <p class="ai__list"><b>Pages</b> <span id="hr-pages"></span></p>
+              <p class="ai__list"><b>Features</b> <span id="hr-features"></span></p>
+              <div class="ai__next">
+                <a href="#start" class="btn">Start my project</a>
+                <p class="ai__note">An AI suggestion (NVIDIA Nemotron), not a quote. I confirm the exact price after a quick call.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Prices -->
     <section id="pricing" class="section section--tint">
       <div class="container">
         <div class="section__head">
@@ -100,23 +143,7 @@
           </article>
         </div>
 
-        <div class="pricing__extra">
-          <form class="helper" id="helper" data-endpoint="https://helper.vishnuskandha.qzz.io/suggest" novalidate>
-            <h3>Not sure which plan?</h3>
-            <label for="helper-input">Describe your business in a sentence and the AI helper suggests one.</label>
-            <div class="helper__row">
-              <textarea id="helper-input" name="description" rows="2" maxlength="600" required placeholder="e.g. I run a bakery in Chennai and take cake orders on WhatsApp"></textarea>
-              <button class="btn" type="submit">Suggest a plan</button>
-            </div>
-            <p class="helper__status" id="helper-status" aria-live="polite"></p>
-            <div class="helper__result" id="helper-result" hidden>
-              <p class="helper__plan"><b id="hr-plan"></b> <span id="hr-price"></span></p>
-              <p id="hr-why"></p>
-              <p class="helper__list"><span>Pages:</span> <span id="hr-pages"></span></p>
-              <p class="helper__list"><span>Features:</span> <span id="hr-features"></span></p>
-              <p class="helper__note">A suggestion from an AI model (NVIDIA Nemotron), not a quote. <a href="#start">Fill in the brief</a> and I’ll confirm the price.</p>
-            </div>
-          </form>
+        <div class="pricing__extra pricing__extra--single">
 
           <div class="extras">
             <h3>Good to know</h3>
@@ -249,13 +276,16 @@
       var form = document.getElementById('helper');
       if (!form) return;
       var input = document.getElementById('helper-input'), status = document.getElementById('helper-status');
-      var result = document.getElementById('helper-result'), btn = form.querySelector('button');
+      var result = document.getElementById('helper-result'), btn = form.querySelector('button[type=submit]');
+      form.querySelectorAll('[data-example]').forEach(function (chip) {
+        chip.addEventListener('click', function () { input.value = chip.dataset.example; form.requestSubmit ? form.requestSubmit() : btn.click(); });
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var text = input.value.trim();
         if (text.length < 10) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'helper-status'); status.textContent = 'Tell me a little more about your business.'; input.focus(); return; }
         input.removeAttribute('aria-invalid');
-        btn.disabled = true; btn.setAttribute('aria-busy', 'true'); status.textContent = 'Thinking…'; result.hidden = true;
+        btn.disabled = true; btn.setAttribute('aria-busy', 'true'); status.textContent = 'Finding the right plan…'; result.hidden = true;
         fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ description: text }) })
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
@@ -266,7 +296,7 @@
             document.getElementById('hr-why').textContent = d.why ? d.why.charAt(0).toUpperCase() + d.why.slice(1) : '';
             document.getElementById('hr-pages').textContent = d.pages.join(', ');
             document.getElementById('hr-features').textContent = d.features.join(', ');
-            status.textContent = ''; result.hidden = false;
+            status.textContent = ''; result.hidden = false; result.focus({ preventScroll: true }); result.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           })
           .catch(function () { status.textContent = 'The helper is offline right now. Fill in the brief, or message me on WhatsApp.'; })
           .finally(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });

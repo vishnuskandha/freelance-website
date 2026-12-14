@@ -13,6 +13,7 @@
   --color-ink: #18181b; --color-ink-2: #3f3f46; --color-muted: #52525b;
   --color-rule: #e7e1d8;
   --color-accent: #b4532f; --color-accent-hover: #9a4426; --color-accent-soft: #fbeee8; --color-accent-ink: #ffffff; --color-focus: #b4532f;
+  --color-ai-soft: #f4b9a2; --color-ai-muted: #c4c4cc; --color-ai-rule: #52525b; --color-ai-hover: #27272a;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 600;
   --radius-card: 20px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px rgba(24,24,27,0.04), 0 8px 24px -12px rgba(24,24,27,0.12);
