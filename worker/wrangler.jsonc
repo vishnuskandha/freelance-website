@@ -1,0 +1,17 @@
+{
+  "name": "studio-project-helper",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "helper.vishnuskandha.qzz.io", "custom_domain": true }
+  ],
+  "ratelimits": [
+    // 5 suggestions per visitor per minute
+    { "name": "VISITOR_LIMIT", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    // 40 suggestions per minute in total, per Cloudflare location
+    { "name": "GLOBAL_LIMIT", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+  // Secret, set with `npx wrangler secret put NVIDIA_API_KEY`: never written in this file.
+}

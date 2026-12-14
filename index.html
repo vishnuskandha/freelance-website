@@ -121,6 +121,21 @@
           <h2>Start your project</h2>
           <p class="lead">Upload your logo and photos if you have them. If not, no problem.</p>
           <p class="start__alt">Prefer to chat first? <a href="https://wa.me/919842099110" target="_blank" rel="noopener">Message me on WhatsApp</a>.</p>
+
+          <form class="helper" id="helper" data-endpoint="https://helper.vishnuskandha.qzz.io/suggest" novalidate>
+            <h3>Not sure which plan?</h3>
+            <label for="helper-input">Describe your business in a sentence, and the AI helper suggests a plan.</label>
+            <textarea id="helper-input" name="description" rows="3" maxlength="600" required placeholder="I run a small bakery in Chennai and take cake orders on WhatsApp"></textarea>
+            <button class="btn btn--quiet" type="submit">Suggest a plan</button>
+            <p class="helper__status" id="helper-status" aria-live="polite"></p>
+            <div class="helper__result" id="helper-result" hidden>
+              <p class="helper__plan"><b id="hr-plan"></b> <span id="hr-price"></span></p>
+              <p id="hr-why"></p>
+              <p class="helper__list"><span>Pages:</span> <span id="hr-pages"></span></p>
+              <p class="helper__list"><span>Features:</span> <span id="hr-features"></span></p>
+              <p class="helper__note">A suggestion from an AI model (NVIDIA Nemotron), not a quote. Fill in the brief and I’ll confirm the exact price.</p>
+            </div>
+          </form>
         </div>
         <div class="formbox">
           <iframe data-tally-src="https://tally.so/embed/RWzlGv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Start Your Website Project"></iframe>
@@ -166,6 +181,34 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     // Tally embed loader
     var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+    // AI project helper
+    (function () {
+      var form = document.getElementById('helper');
+      if (!form) return;
+      var input = document.getElementById('helper-input'), status = document.getElementById('helper-status');
+      var result = document.getElementById('helper-result'), btn = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (text.length < 10) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'helper-status'); status.textContent = 'Tell me a little more about your business.'; input.focus(); return; }
+        input.removeAttribute('aria-invalid');
+        btn.disabled = true; btn.setAttribute('aria-busy', 'true'); status.textContent = 'Thinking…'; result.hidden = true;
+        fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ description: text }) })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) { status.textContent = res.d.error || 'That did not work. Try again in a minute.'; return; }
+            var d = res.d;
+            document.getElementById('hr-plan').textContent = d.plan;
+            document.getElementById('hr-price').textContent = 'from ' + d.from + ', ' + d.time;
+            document.getElementById('hr-why').textContent = d.why;
+            document.getElementById('hr-pages').textContent = d.pages.join(', ');
+            document.getElementById('hr-features').textContent = d.features.join(', ');
+            status.textContent = ''; result.hidden = false;
+          })
+          .catch(function () { status.textContent = 'The helper is offline right now. Fill in the brief, or message me on WhatsApp.'; })
+          .finally(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });
+      });
+    })();
   </script>
 </body>
 </html>
