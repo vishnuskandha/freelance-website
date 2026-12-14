@@ -6,8 +6,15 @@ const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 
 const ALLOWED_ORIGINS = new Set([
   "https://studio.vishnuskandha.qzz.io",
+  "https://vishnuskandha.qzz.io",
+  "https://www.vishnuskandha.qzz.io",
   "http://localhost:8765",
+  "http://localhost:3000",
+  "http://localhost:3123",
 ]);
+// Vercel preview deployments of the portfolio (vishnuskandha.github.io project)
+const PREVIEW_ORIGIN = /^https:\/\/vishnuskandhagithubio-[a-z0-9-]+-vishnuskandhas-projects\.vercel\.app$/;
+const isAllowed = (origin) => ALLOWED_ORIGINS.has(origin) || PREVIEW_ORIGIN.test(origin);
 
 // Prices come from here, never from the model, so the AI can't invent a price.
 const PLANS = {
@@ -81,7 +88,7 @@ function parseSuggestion(text) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    if (!ALLOWED_ORIGINS.has(origin)) {
+    if (!isAllowed(origin)) {
       return new Response("Forbidden", { status: 403 });
     }
     if (request.method === "OPTIONS") {
