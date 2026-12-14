@@ -2,8 +2,8 @@
  * paper: oklch(7.5% 0.004 286) · accent: oklch(68% 0.13 40) · display: Outfit · body: Outfit · hero: Banner · nav: slab · footer: colophon block · signature: the brief, stage one of four, its five questions laid out on the first screen
  * axes: dark/geometric-sans/warm · posture: Banner · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a services list fits any studio; folded it into stage three of the real four-step process so the page reads as how working with Vishnu goes */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=902cf8e");
+@import url("./base.css?v=902cf8e");
 
 /* ---------- controls ---------- */
 .btn {
