@@ -200,7 +200,7 @@
             var d = res.d;
             document.getElementById('hr-plan').textContent = d.plan;
             document.getElementById('hr-price').textContent = 'from ' + d.from + ', ' + d.time;
-            document.getElementById('hr-why').textContent = d.why;
+            document.getElementById('hr-why').textContent = d.why ? d.why.charAt(0).toUpperCase() + d.why.slice(1) : '';
             document.getElementById('hr-pages').textContent = d.pages.join(', ');
             document.getElementById('hr-features').textContent = d.features.join(', ');
             status.textContent = ''; result.hidden = false;
