@@ -3,82 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050507">
+  <meta name="theme-color" content="#ffffff">
   <title>Vishnu Skandha: websites for small businesses</title>
-  <meta name="description" content="Fast, mobile-friendly websites for shops, restaurants, clinics, creators and small businesses. Tell me about your project in 5 minutes.">
+  <meta name="description" content="Simple, fast, mobile-friendly websites for shops, clinics, cafés and small businesses in India. From ₹5,000, live in 1 to 2 weeks.">
   <meta property="og:title" content="Vishnu Skandha: websites for small businesses">
-  <meta property="og:description" content="Fast, mobile-friendly websites for small businesses. Start your project in 5 minutes.">
+  <meta property="og:description" content="Websites for small businesses, from ₹5,000. Tell me about your project in 5 minutes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=902cf8e">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050507'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23fafafa' font-family='system-ui,sans-serif' font-weight='600'>V</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=light1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b4532f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'>V</text></svg>">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="slab">
-    <div class="container slab__row">
+  <header class="topbar">
+    <div class="container topbar__row">
       <a href="#top" class="wordmark">Vishnu Skandha</a>
-      <nav class="slab__links" aria-label="Main">
-        <a href="#process">Process</a>
-        <a href="#services">What I build</a>
+      <nav class="topbar__links" aria-label="Main">
         <a href="#pricing">Prices</a>
+        <a href="#process">How it works</a>
+        <a href="#services">What I build</a>
         <a href="#faq">Questions</a>
       </nav>
-      <a class="slab__contact" href="https://wa.me/919842099110" target="_blank" rel="noopener">WhatsApp +91 98420 99110</a>
+      <a href="#start" class="btn btn--small">Start your project</a>
     </div>
   </header>
 
   <main id="main">
     <span id="top"></span>
 
-    <section class="banner">
-      <div class="container banner__grid">
-        <h1>Websites for shops, clinics and cafés.</h1>
-        <div class="banner__side">
-          <p class="lead">Tell me about your business in five minutes. I handle the rest.</p>
-          <div class="banner__actions">
-            <a href="#start" class="btn">Start your project</a>
-            <a href="#process" class="btn btn--quiet">How it works</a>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1>A website for your business, from ₹5,000</h1>
+        <p class="lead">I build simple, fast websites for shops, clinics, cafés and small businesses. Tell me what you need in 5 minutes, and I’ll do the rest.</p>
+        <div class="hero__actions">
+          <a href="#start" class="btn btn--big">Start your project</a>
+          <a href="#pricing" class="btn btn--big btn--outline">See prices</a>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li><b>₹5k to ₹10k</b><span>Clear, fixed prices</span></li>
+          <li><b>1 to 2 weeks</b><span>From brief to live site</span></li>
+          <li><b>24 hours</b><span>I reply on WhatsApp</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Prices -->
+    <section id="pricing" class="section section--tint">
+      <div class="container">
+        <div class="section__head">
+          <h2>Prices</h2>
+          <p>Every plan is between ₹5,000 and ₹10,000, with 2 rounds of changes included. I confirm the exact price after a quick call.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Starter</h3>
+            <p class="plan__price">₹5,000</p>
+            <p class="plan__for">For getting online fast</p>
+            <ul>
+              <li>One page</li>
+              <li>WhatsApp and call buttons</li>
+              <li>Google Maps location</li>
+              <li>Live in about 1 week</li>
+            </ul>
+            <a href="#start" class="btn btn--outline btn--full">Start with Starter</a>
+          </article>
+
+          <article class="plan plan--popular">
+            <p class="plan__badge">Most popular</p>
+            <h3>Business</h3>
+            <p class="plan__price">₹7,500</p>
+            <p class="plan__for">For most shops, clinics and cafés</p>
+            <ul>
+              <li>Up to 6 pages</li>
+              <li>Enquiry form and photo gallery</li>
+              <li>Google search setup</li>
+              <li>Live in about 2 weeks</li>
+            </ul>
+            <a href="#start" class="btn btn--full">Start with Business</a>
+          </article>
+
+          <article class="plan">
+            <h3>Shop or custom</h3>
+            <p class="plan__price">₹10,000</p>
+            <p class="plan__for">For selling or taking bookings</p>
+            <ul>
+              <li>Products or bookings</li>
+              <li>Online payments</li>
+              <li>Edit content yourself</li>
+              <li>Live in 2 to 4 weeks</li>
+            </ul>
+            <a href="#start" class="btn btn--outline btn--full">Start with Shop</a>
+          </article>
+        </div>
+
+        <div class="pricing__extra">
+          <form class="helper" id="helper" data-endpoint="https://helper.vishnuskandha.qzz.io/suggest" novalidate>
+            <h3>Not sure which plan?</h3>
+            <label for="helper-input">Describe your business in a sentence and the AI helper suggests one.</label>
+            <div class="helper__row">
+              <textarea id="helper-input" name="description" rows="2" maxlength="600" required placeholder="e.g. I run a bakery in Chennai and take cake orders on WhatsApp"></textarea>
+              <button class="btn" type="submit">Suggest a plan</button>
+            </div>
+            <p class="helper__status" id="helper-status" aria-live="polite"></p>
+            <div class="helper__result" id="helper-result" hidden>
+              <p class="helper__plan"><b id="hr-plan"></b> <span id="hr-price"></span></p>
+              <p id="hr-why"></p>
+              <p class="helper__list"><span>Pages:</span> <span id="hr-pages"></span></p>
+              <p class="helper__list"><span>Features:</span> <span id="hr-features"></span></p>
+              <p class="helper__note">A suggestion from an AI model (NVIDIA Nemotron), not a quote. <a href="#start">Fill in the brief</a> and I’ll confirm the price.</p>
+            </div>
+          </form>
+
+          <div class="extras">
+            <h3>Good to know</h3>
+            <ul>
+              <li><b>Monthly updates:</b> ₹500 a month for small text and photo changes</li>
+              <li><b>Paid separately:</b> your domain (about ₹1,000 a year), business email, and payment gateway fees on shops</li>
+              <li><b>Hosting</b> for simple sites is free</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <ol id="process" class="stages container">
-
-      <li class="stage">
-        <div class="stage__text">
-          <h2>1. Tell me about the business</h2>
-          <p>A five-minute brief, no sign-up. Not sure of an answer? Pick “Help me decide”.</p>
-          <a class="textlink" href="#start">Open the brief</a>
+    <!-- 3. How it works -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>How it works</h2>
         </div>
-        <dl class="brief">
-          <div><dt>Goal</dt><dd>More enquiries, sales, bookings or trust</dd></div>
-          <div><dt>Type</dt><dd>Shop, restaurant, clinic, portfolio or landing page</dd></div>
-          <div><dt>Pages</dt><dd>Home, about, services, gallery, contact</dd></div>
-          <div><dt>Style</dt><dd>Websites you like, colours, logo</dd></div>
-          <div><dt>Budget</dt><dd>A range and a date</dd></div>
-        </dl>
-      </li>
+        <ol class="steps">
+          <li><b>Fill in the brief</b><span>5 minutes, no sign-up. Not sure of an answer? Pick “Help me decide”.</span></li>
+          <li><b>Quick call</b><span>I message you on WhatsApp within 24 hours to agree the plan and price.</span></li>
+          <li><b>First version</b><span>You see your site within days and tell me what to change.</span></li>
+          <li><b>Go live</b><span>Your site goes live on your own domain, ready for Google.</span></li>
+        </ol>
+      </div>
+    </section>
 
-      <li class="stage">
-        <div class="stage__text">
-          <h2>2. A quick call</h2>
-          <p>I message you on WhatsApp within 24 hours, and we agree on the plan and the price.</p>
-        </div>
-        <a class="callout" href="https://wa.me/919842099110" target="_blank" rel="noopener">
-          <span class="callout__label">Reply within</span>
-          <span class="callout__big">24 hours</span>
-          <span class="callout__line">on WhatsApp, +91 98420 99110</span>
-        </a>
-      </li>
-
-      <li class="stage" id="services">
-        <div class="stage__text">
-          <h2>3. Design and build</h2>
-          <p>You see a first version within days and tell me what to change.</p>
+    <!-- 4. What I build -->
+    <section id="services" class="section section--tint">
+      <div class="container">
+        <div class="section__head">
+          <h2>What I build</h2>
         </div>
         <ul class="kinds">
           <li><b>Business websites</b><span>Enquiry form, Google Maps, a WhatsApp button</span></li>
@@ -88,54 +159,21 @@
           <li><b>Portfolios</b><span>Your best work, for photographers, designers and makers</span></li>
           <li><b>Landing pages</b><span>One page for a launch, an event or a sale</span></li>
         </ul>
-      </li>
+      </div>
+    </section>
 
-      <li class="stage" id="pricing">
-        <div class="stage__text">
-          <h2>4. Launch</h2>
-          <p>Your site goes live on your own domain, set up for Google search. Every plan costs between ₹5,000 and ₹10,000; I confirm the exact price after our call.</p>
-        </div>
-        <div class="stage__obj">
-        <table class="prices">
-          <caption class="visually-hidden">Starting prices</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Includes</th><th scope="col">Live in</th><th scope="col" class="num">Price</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Starter</th><td>One page, WhatsApp and call buttons, Google Maps</td><td>About 1 week</td><td class="num">₹5,000</td></tr>
-            <tr class="is-popular"><th scope="row">Business <span class="tag">Most popular</span></th><td>Up to 6 pages, enquiry form, gallery, Google search setup</td><td>About 2 weeks</td><td class="num">₹7,500</td></tr>
-            <tr><th scope="row">Shop or custom</th><td>Products or bookings, online payments, edit it yourself</td><td>2 to 4 weeks</td><td class="num">₹10,000</td></tr>
-            <tr><th scope="row">Maintenance</th><td>Small text and photo updates after launch</td><td>Monthly</td><td class="num">₹500/mo</td></tr>
-          </tbody>
-        </table>
-        <ul class="terms">
-          <li>Every plan includes 2 rounds of changes.</li>
-          <li>Paid separately: your domain (about ₹1,000 a year), business email, and payment gateway fees on shops.</li>
-          <li>Hosting for simple sites is free.</li>
-        </ul>
-        </div>
-      </li>
-    </ol>
-
-    <section id="start" class="start">
+    <!-- 5. The brief (form) -->
+    <section id="start" class="section start">
       <div class="container start__grid">
         <div class="start__intro">
           <h2>Start your project</h2>
-          <p class="lead">Upload your logo and photos if you have them. If not, no problem.</p>
-          <p class="start__alt">Prefer to chat first? <a href="https://wa.me/919842099110" target="_blank" rel="noopener">Message me on WhatsApp</a>.</p>
-
-          <form class="helper" id="helper" data-endpoint="https://helper.vishnuskandha.qzz.io/suggest" novalidate>
-            <h3>Not sure which plan?</h3>
-            <label for="helper-input">Describe your business in a sentence, and the AI helper suggests a plan.</label>
-            <textarea id="helper-input" name="description" rows="3" maxlength="600" required placeholder="I run a small bakery in Chennai and take cake orders on WhatsApp"></textarea>
-            <button class="btn btn--quiet" type="submit">Suggest a plan</button>
-            <p class="helper__status" id="helper-status" aria-live="polite"></p>
-            <div class="helper__result" id="helper-result" hidden>
-              <p class="helper__plan"><b id="hr-plan"></b> <span id="hr-price"></span></p>
-              <p id="hr-why"></p>
-              <p class="helper__list"><span>Pages:</span> <span id="hr-pages"></span></p>
-              <p class="helper__list"><span>Features:</span> <span id="hr-features"></span></p>
-              <p class="helper__note">A suggestion from an AI model (NVIDIA Nemotron), not a quote. Fill in the brief and I’ll confirm the exact price.</p>
-            </div>
-          </form>
+          <p class="lead">Answer a few questions about your business. It takes about 5 minutes, and you can save it and finish later.</p>
+          <ul class="checks">
+            <li>No sign-up needed</li>
+            <li>Upload your logo and photos if you have them</li>
+            <li>I reply on WhatsApp within 24 hours</li>
+          </ul>
+          <p class="start__alt">Prefer to chat first? <a href="https://wa.me/919842099110" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
         </div>
         <div class="formbox">
           <iframe data-tally-src="https://tally.so/embed/RWzlGv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Start Your Website Project"></iframe>
@@ -144,43 +182,68 @@
       </div>
     </section>
 
-    <section id="faq" class="faq container">
-      <h2>Questions</h2>
-      <div class="faq__list">
-        <details>
-          <summary>I have no logo or photos. Can you still build my site?</summary>
-          <p>Yes. I use good stock photos, and I can design a simple logo if you need one.</p>
-        </details>
-        <details>
-          <summary>Do I need to buy a domain?</summary>
-          <p>A domain like yourbusiness.com looks professional. If you don’t have one, I buy and set it up for you.</p>
-        </details>
-        <details>
-          <summary>Can I update the website myself later?</summary>
-          <p>Yes. I can add a simple admin panel for your text and photos, or do updates for you with monthly maintenance.</p>
-        </details>
-        <details>
-          <summary>How do I pay?</summary>
-          <p>Usually 50% to start and 50% when your site is ready to go live, by UPI or bank transfer.</p>
-        </details>
-        <details>
-          <summary>Will my website show up on Google?</summary>
-          <p>Every site is built fast and search-friendly, and I can set up your Google Business profile.</p>
-        </details>
+    <!-- 6. Questions -->
+    <section id="faq" class="section section--tint">
+      <div class="container faq">
+        <div class="section__head">
+          <h2>Questions</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>I have no logo or photos. Can you still build my site?</summary>
+            <p>Yes. I use good stock photos, and I can design a simple logo if you need one.</p>
+          </details>
+          <details>
+            <summary>Do I need to buy a domain?</summary>
+            <p>A domain like yourbusiness.com looks professional. If you don’t have one, I buy and set it up for you.</p>
+          </details>
+          <details>
+            <summary>Can I update the website myself later?</summary>
+            <p>Yes. I can add a simple admin panel for your text and photos, or do updates for you with monthly maintenance.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Usually 50% to start and 50% when your site is ready to go live, by UPI or bank transfer.</p>
+          </details>
+          <details>
+            <summary>Will my website show up on Google?</summary>
+            <p>Every site is built fast and search-friendly, and I can set up your Google Business profile.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="colophon">
-    <div class="container">
-      <p>Vishnu Skandha builds websites for small businesses in India. Reach me on <a href="https://wa.me/919842099110" target="_blank" rel="noopener">WhatsApp at +91 98420 99110</a>, or see my other work at <a href="https://vishnuskandha.qzz.io/">vishnuskandha.qzz.io</a>. © <span id="year">2026</span>.</p>
+  <footer class="footer">
+    <div class="container footer__row">
+      <div>
+        <p class="wordmark">Vishnu Skandha</p>
+        <p class="footer__line">Websites for small businesses in India.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://wa.me/919842099110" target="_blank" rel="noopener">WhatsApp: +91 98420 99110</a></li>
+        <li><a href="https://vishnuskandha.qzz.io/">My portfolio</a></li>
+        <li>© <span id="year">2026</span></li>
+      </ul>
     </div>
   </footer>
+
+  <!-- Phones: action bar pinned to the bottom -->
+  <div class="mobilebar" id="mobilebar">
+    <a href="#start" class="btn btn--full">Start your project</a>
+    <a href="https://wa.me/919842099110" target="_blank" rel="noopener" class="btn btn--outline mobilebar__wa" aria-label="Chat on WhatsApp">WhatsApp</a>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     // Tally embed loader
     var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+    // Hide the phone action bar while the form itself is on screen
+    (function () {
+      var bar = document.getElementById('mobilebar'), start = document.getElementById('start');
+      if (!bar || !start || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es) { bar.classList.toggle('is-hidden', es[0].isIntersecting); }, { threshold: 0.15 }).observe(start);
+    })();
     // AI project helper
     (function () {
       var form = document.getElementById('helper');

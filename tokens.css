@@ -8,14 +8,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* brand: read from vishnuskandha.qzz.io (near-black #050507, Outfit, coral #D97757) */
-  --color-paper: #050507; --color-paper-2: #0c0c10; --color-paper-3: #111113;
-  --color-ink: #fafafa; --color-ink-2: #d4d4d8; --color-muted: #a1a1aa;
-  --color-rule: #27272a;
-  --color-accent: #d97757; --color-accent-ink: #050507; --color-focus: #d97757;
-  --color-form: #fafafa; --color-form-ink: #18181b;
+  /* light, friendly palette; coral from vishnuskandha.qzz.io, darkened where text sits on it */
+  --color-paper: #ffffff; --color-paper-2: #faf7f3; --color-paper-3: #f3eee7;
+  --color-ink: #18181b; --color-ink-2: #3f3f46; --color-muted: #52525b;
+  --color-rule: #e7e1d8;
+  --color-accent: #b4532f; --color-accent-hover: #9a4426; --color-accent-soft: #fbeee8; --color-accent-ink: #ffffff; --color-focus: #b4532f;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 600;
-  --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.035em;
+  --radius-card: 20px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px rgba(24,24,27,0.04), 0 8px 24px -12px rgba(24,24,27,0.12);
+  --tracking-display: -0.03em;
 }
