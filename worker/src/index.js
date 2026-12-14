@@ -11,9 +11,9 @@ const ALLOWED_ORIGINS = new Set([
 
 // Prices come from here, never from the model, so the AI can't invent a price.
 const PLANS = {
-  Starter: { from: "₹5,000", time: "about 1 week" },
-  Business: { from: "₹15,000", time: "about 2 weeks" },
-  "Shop or custom": { from: "₹30,000", time: "2 to 4 weeks" },
+  Starter: { price: "₹5,000", time: "about 1 week" },
+  Business: { price: "₹7,500", time: "about 2 weeks" },
+  "Shop or custom": { price: "₹10,000", time: "2 to 4 weeks" },
 };
 
 const SYSTEM_PROMPT = `You help small businesses in India pick a website plan from Vishnu Skandha, a freelance web designer.
@@ -69,7 +69,8 @@ function parseSuggestion(text) {
   if (!plan) return null;
   return {
     plan,
-    from: PLANS[plan].from,
+    price: PLANS[plan].price,
+    from: PLANS[plan].price, // kept for pages cached before the price change
     time: PLANS[plan].time,
     why: typeof data.why === "string" ? data.why.trim().slice(0, 400) : "",
     pages: cleanList(data.pages, 6),

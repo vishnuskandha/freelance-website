@@ -93,16 +93,16 @@
       <li class="stage" id="pricing">
         <div class="stage__text">
           <h2>4. Launch</h2>
-          <p>Your site goes live on your own domain, set up for Google search. These are starting prices; you get an exact quote after our call.</p>
+          <p>Your site goes live on your own domain, set up for Google search. Every plan costs between ₹5,000 and ₹10,000; I confirm the exact price after our call.</p>
         </div>
         <div class="stage__obj">
         <table class="prices">
           <caption class="visually-hidden">Starting prices</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Includes</th><th scope="col">Live in</th><th scope="col" class="num">From</th></tr></thead>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Includes</th><th scope="col">Live in</th><th scope="col" class="num">Price</th></tr></thead>
           <tbody>
             <tr><th scope="row">Starter</th><td>One page, WhatsApp and call buttons, Google Maps</td><td>About 1 week</td><td class="num">₹5,000</td></tr>
-            <tr class="is-popular"><th scope="row">Business <span class="tag">Most popular</span></th><td>Up to 6 pages, enquiry form, gallery, Google search setup</td><td>About 2 weeks</td><td class="num">₹15,000</td></tr>
-            <tr><th scope="row">Shop or custom</th><td>Products or bookings, online payments, edit it yourself</td><td>2 to 4 weeks</td><td class="num">₹30,000</td></tr>
+            <tr class="is-popular"><th scope="row">Business <span class="tag">Most popular</span></th><td>Up to 6 pages, enquiry form, gallery, Google search setup</td><td>About 2 weeks</td><td class="num">₹7,500</td></tr>
+            <tr><th scope="row">Shop or custom</th><td>Products or bookings, online payments, edit it yourself</td><td>2 to 4 weeks</td><td class="num">₹10,000</td></tr>
             <tr><th scope="row">Maintenance</th><td>Small text and photo updates after launch</td><td>Monthly</td><td class="num">₹500/mo</td></tr>
           </tbody>
         </table>
@@ -199,7 +199,7 @@
             if (!res.ok) { status.textContent = res.d.error || 'That did not work. Try again in a minute.'; return; }
             var d = res.d;
             document.getElementById('hr-plan').textContent = d.plan;
-            document.getElementById('hr-price').textContent = 'from ' + d.from + ', ' + d.time;
+            document.getElementById('hr-price').textContent = d.price + ', ' + d.time;
             document.getElementById('hr-why').textContent = d.why ? d.why.charAt(0).toUpperCase() + d.why.slice(1) : '';
             document.getElementById('hr-pages').textContent = d.pages.join(', ');
             document.getElementById('hr-features').textContent = d.features.join(', ');
