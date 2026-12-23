@@ -8,10 +8,20 @@
   <meta name="description" content="Simple, fast, mobile-friendly websites for shops, clinics, cafés and small businesses in India. From ₹5,000, live in 1 to 2 weeks.">
   <meta property="og:title" content="Vishnu Skandha: websites for small businesses">
   <meta property="og:description" content="Websites for small businesses, from ₹5,000. Tell me about your project in 5 minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studio.vishnuskandha.qzz.io/">
+  <meta property="og:site_name" content="Vishnu Skandha">
+  <meta property="og:image" content="https://studio.vishnuskandha.qzz.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A website for your business, from ₹5,000. Vishnu Skandha, studio.vishnuskandha.qzz.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://studio.vishnuskandha.qzz.io/og.png">
+  <link rel="canonical" href="https://studio.vishnuskandha.qzz.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=light2">
+  <link rel="stylesheet" href="style.css?v=work1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b4532f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'>V</text></svg>">
 </head>
 <body>
@@ -25,6 +35,7 @@
         <a href="#pricing">Prices</a>
         <a href="#process">How it works</a>
         <a href="#services">What I build</a>
+        <a href="#work">Work</a>
         <a href="#faq">Questions</a>
       </nav>
       <a href="#start" class="btn btn--small">Start your project</a>
@@ -189,7 +200,47 @@
       </div>
     </section>
 
-    <!-- 5. The brief (form) -->
+    <!-- 5. Recent work -->
+    <section id="work" class="section work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="work-title">Recent work</h2>
+          <p>Two live sites I built and still look after.</p>
+        </div>
+        <ul class="work__grid">
+          <li class="work__card">
+            <a class="work__media" href="https://ssconstructionchennai.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 40rem)" srcset="img/ss-construction-phone.webp">
+                <img src="img/ss-construction-640.webp" srcset="img/ss-construction-640.webp 640w, img/ss-construction-lg.webp 1200w" sizes="(max-width: 60rem) 100vw, 50vw" width="640" height="400" loading="lazy" decoding="async" alt="">
+              </picture>
+            </a>
+            <div class="work__body">
+              <p class="work__kind">Builder in Chennai · Business website</p>
+              <h3>SS Construction</h3>
+              <p>A WhatsApp-first site for a Chennai builder: one tap to call or message, a project gallery and a written building spec.</p>
+              <a class="work__link" href="https://ssconstructionchennai.vercel.app" target="_blank" rel="noopener">See the live site<span class="visually-hidden"> of SS Construction (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="work__card">
+            <a class="work__media" href="https://app.co-pe.in" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 40rem)" srcset="img/cope-phone.webp">
+                <img src="img/cope-640.webp" srcset="img/cope-640.webp 640w, img/cope-lg.webp 990w" sizes="(max-width: 60rem) 100vw, 50vw" width="640" height="400" loading="lazy" decoding="async" alt="">
+              </picture>
+            </a>
+            <div class="work__body">
+              <p class="work__kind">Career assessment · Web app</p>
+              <h3>COPE</h3>
+              <p>A live career assessment platform: student tests, reports, online payments and an admin panel. I run it as sole tech lead.</p>
+              <a class="work__link" href="https://app.co-pe.in" target="_blank" rel="noopener">See the platform<span class="visually-hidden"> COPE (opens in a new tab)</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. The brief (form) -->
     <section id="start" class="section start">
       <div class="container start__grid">
         <div class="start__intro">
@@ -209,7 +260,7 @@
       </div>
     </section>
 
-    <!-- 6. Questions -->
+    <!-- 7. Questions -->
     <section id="faq" class="section section--tint">
       <div class="container faq">
         <div class="section__head">
@@ -265,6 +316,20 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     // Tally embed loader
     var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+    // Header hides while reading down and comes back on any scroll up
+    (function () {
+      var bar = document.querySelector('.topbar');
+      if (!bar) return;
+      var last = window.scrollY, ticking = false;
+      function update() {
+        var y = window.scrollY, delta = y - last;
+        if (y < 120 || delta < -4) bar.classList.remove('is-tucked');
+        else if (delta > 4 && !bar.contains(document.activeElement)) bar.classList.add('is-tucked');
+        last = y; ticking = false;
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      bar.addEventListener('focusin', function () { bar.classList.remove('is-tucked'); });
+    })();
     // Hide the phone action bar while the form itself is on screen
     (function () {
       var bar = document.getElementById('mobilebar'), start = document.getElementById('start');
