@@ -324,11 +324,18 @@
       function update() {
         var y = window.scrollY, delta = y - last;
         if (y < 120 || delta < -4) bar.classList.remove('is-tucked');
-        else if (delta > 4 && !bar.contains(document.activeElement)) bar.classList.add('is-tucked');
+        else if (delta > 4 && !keyboardFocusInBar()) bar.classList.add('is-tucked');
         last = y; ticking = false;
       }
+      // Only keyboard focus keeps the header out: a tapped link keeps focus on some phones and would pin it
+      function keyboardFocusInBar() {
+        var el = document.activeElement;
+        if (!el || !bar.contains(el)) return false;
+        try { return el.matches(':focus-visible'); } catch (e) { return false; }
+      }
       window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-      bar.addEventListener('focusin', function () { bar.classList.remove('is-tucked'); });
+      bar.addEventListener('focusin', function () { if (keyboardFocusInBar()) bar.classList.remove('is-tucked'); });
+      bar.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && e.detail > 0) a.blur(); });
     })();
     // Hide the phone action bar while the form itself is on screen
     (function () {
